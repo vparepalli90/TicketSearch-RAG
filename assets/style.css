@@ -1,0 +1,161 @@
+/* TicketSearch — print-inspired theme.
+   Warm paper, ink text, one brick accent. Status colors are muted on purpose. */
+
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap');
+
+:root {
+  --paper:   #F5F2EC;
+  --paper-2: #EDE8DF;
+  --surface: #FFFDF9;
+  --rule:    #DCD5C8;
+  --ink:     #1C1B19;
+  --ink-2:   #5E584F;
+  --ink-3:   #8A8378;
+  --brick:   #9C3D1E;
+  --moss:    #4F6B3A;
+  --ochre:   #A3721C;
+  --slate:   #3D5468;
+  --sans:  'IBM Plex Sans', -apple-system, 'Segoe UI', sans-serif;
+  --serif: 'Source Serif 4', Georgia, serif;
+  --mono:  'IBM Plex Mono', ui-monospace, Consolas, monospace;
+}
+
+/* ---------- base ---------- */
+html, body, [class*="css"], .stApp, .stMarkdown, button, input, textarea, select {
+  font-family: var(--sans);
+}
+.stApp { background: var(--paper); color: var(--ink); }
+.block-container { max-width: 860px; padding-top: 2.2rem; padding-bottom: 4rem; }
+#MainMenu, footer, [data-testid="stStatusWidget"] { visibility: hidden; }
+header[data-testid="stHeader"] { background: transparent; }
+
+/* ---------- masthead ---------- */
+.masthead { border-bottom: 1px solid var(--ink); padding-bottom: .9rem; margin-bottom: 1.6rem; }
+.masthead .kicker {
+  font-family: var(--mono); font-size: .72rem; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--brick); margin: 0 0 .35rem;
+}
+.masthead h1 {
+  font-family: var(--serif); font-weight: 600; font-size: 2.35rem; line-height: 1.1;
+  letter-spacing: -.01em; color: var(--ink); margin: 0; padding: 0;
+}
+.masthead p { color: var(--ink-2); margin: .5rem 0 0; font-size: .98rem; max-width: 60ch; }
+
+/* ---------- form ---------- */
+[data-testid="stForm"] { border: none; padding: 0; background: transparent; }
+.stTextInput input, .stTextArea textarea {
+  background: var(--surface); border: 1px solid var(--rule); border-radius: 3px;
+  color: var(--ink); font-size: 1rem;
+}
+.stTextInput input:focus, .stTextArea textarea:focus {
+  border-color: var(--ink); box-shadow: none;
+}
+.stButton > button, .stFormSubmitButton > button {
+  border-radius: 3px; font-weight: 500; letter-spacing: .01em;
+  border: 1px solid var(--ink); box-shadow: none;
+}
+.stFormSubmitButton > button[kind="primaryFormSubmit"], .stButton > button[kind="primary"] {
+  background: var(--brick); border-color: var(--brick); color: var(--paper);
+}
+.stFormSubmitButton > button[kind="primaryFormSubmit"]:hover, .stButton > button[kind="primary"]:hover {
+  background: var(--ink); border-color: var(--ink); color: var(--paper);
+}
+.stButton > button[kind="secondary"] { background: transparent; color: var(--ink); }
+.stButton > button[kind="secondary"]:hover { border-color: var(--brick); color: var(--brick); }
+
+/* example prompts */
+.try-label { font-size: .8rem; color: var(--ink-3); margin: .2rem 0 .3rem; }
+[data-testid="stButtonGroup"] button {
+  border-radius: 2px; background: transparent; border: 1px solid var(--rule);
+  color: var(--ink-2); font-size: .82rem;
+}
+[data-testid="stButtonGroup"] button:hover { border-color: var(--ink-2); color: var(--ink); }
+
+/* ---------- answer ---------- */
+.meta {
+  display: flex; flex-wrap: wrap; gap: .35rem 1rem; align-items: center;
+  font-family: var(--mono); font-size: .76rem; color: var(--ink-2);
+  margin: 1.6rem 0 .5rem;
+}
+.meta .status { font-weight: 500; letter-spacing: .08em; text-transform: uppercase; }
+.meta .status::before {
+  content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%;
+  margin-right: .45rem; vertical-align: 1px; background: currentColor;
+}
+.s-generated { color: var(--slate); }
+.s-exact, .s-lexical { color: var(--moss); }
+.s-semantic { color: var(--ochre); }
+.s-refused { color: var(--ink-3); }
+
+[class*="st-key-answer"] {
+  background: var(--surface); border: 1px solid var(--rule) !important;
+  border-left: 3px solid var(--slate) !important; border-radius: 2px !important;
+  padding: .5rem .6rem .7rem !important;
+}
+.st-key-answer_cached { border-left-color: var(--moss) !important; }
+.st-key-answer_semantic { border-left-color: var(--ochre) !important; }
+.st-key-answer_refused { border-left-color: var(--rule) !important; }
+[class*="st-key-answer"] p, [class*="st-key-answer"] li { font-size: 1rem; line-height: 1.6; color: var(--ink); }
+.cite {
+  font-family: var(--mono); font-size: .78em; color: var(--brick);
+  border-bottom: 1px dotted var(--brick); white-space: nowrap;
+}
+.matched {
+  font-size: .85rem; color: var(--ink-2); margin: .2rem 0 .2rem; font-style: italic;
+}
+
+/* ---------- sources ---------- */
+.section-label {
+  font-family: var(--mono); font-size: .72rem; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--ink-3); margin: 1.9rem 0 .6rem; padding-bottom: .35rem; border-bottom: 1px solid var(--rule);
+}
+.ticket { padding: .75rem 0 .8rem; border-bottom: 1px solid var(--rule); }
+.ticket .t-head { display: flex; justify-content: space-between; gap: 1rem; align-items: flex-start; }
+.ticket .t-main { min-width: 0; }
+.ticket .t-side { display: flex; flex-direction: column; align-items: flex-end; gap: .35rem; flex-shrink: 0; }
+.ticket .t-facts { display: flex; gap: .5rem; align-items: center; }
+.ticket .date { font-family: var(--mono); font-size: .74rem; color: var(--ink-2); }
+.ticket .row1 { display: flex; gap: .7rem; align-items: baseline; flex-wrap: wrap; }
+.ticket .tid { font-family: var(--mono); font-size: .82rem; font-weight: 500; }
+.ticket .title { font-weight: 600; color: var(--ink); }
+.ticket .tags { margin-top: .3rem; display: flex; gap: .4rem; flex-wrap: wrap; align-items: center; }
+.tag {
+  font-size: .72rem; color: var(--ink-2); border: 1px solid var(--rule);
+  padding: .05rem .4rem; border-radius: 2px; background: var(--paper);
+}
+.tag.p-critical { color: var(--brick); border-color: #D9B3A5; }
+.tag.p-high { color: #8A5A16; border-color: #DCC6A0; }
+.rel { font-family: var(--mono); font-size: .72rem; color: var(--ink-3); white-space: nowrap; }
+.rel .bar {
+  display: inline-block; width: 46px; height: 4px; background: var(--paper-2);
+  vertical-align: middle; margin-left: .35rem; position: relative;
+}
+.rel .bar i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--ink-2); }
+.ticket details { margin-top: .45rem; }
+.ticket summary { cursor: pointer; font-size: .82rem; color: var(--ink-2); list-style: none; }
+.ticket summary::-webkit-details-marker { display: none; }
+.ticket summary::before { content: "+ "; font-family: var(--mono); }
+.ticket details[open] summary::before { content: "− "; }
+.ticket dl { margin: .45rem 0 0; font-size: .9rem; line-height: 1.55; }
+.ticket dt { font-family: var(--mono); font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); margin-top: .5rem; }
+.ticket dd { margin: .1rem 0 0; color: var(--ink); }
+
+/* ---------- history ---------- */
+.history-q { font-size: .92rem; color: var(--ink); }
+[data-testid="stExpander"] details { border: 1px solid var(--rule); border-radius: 2px; background: transparent; }
+
+/* ---------- sidebar ---------- */
+section[data-testid="stSidebar"] { background: var(--paper-2); border-right: 1px solid var(--rule); }
+section[data-testid="stSidebar"] .block-container { padding-top: 1.5rem; }
+.side-h {
+  font-family: var(--mono); font-size: .7rem; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--ink-3); margin: 1.3rem 0 .5rem;
+}
+.ledger, .ledger tr, .ledger td { border: none !important; background: transparent !important; }
+.ledger { width: 100%; border-collapse: collapse; font-size: .86rem; margin: 0; }
+.ledger td { padding: .3rem 0 !important; border-bottom: 1px dotted #CFC7B8 !important; color: var(--ink-2); }
+.ledger td.v { text-align: right; font-family: var(--mono); color: var(--ink); }
+.recent { font-size: .82rem; color: var(--ink-2); margin: 0; padding-left: 1rem; }
+.recent li { margin: .2rem 0; }
+.recent .n { font-family: var(--mono); color: var(--ink-3); font-size: .74rem; }
+.footnote { font-size: .76rem; color: var(--ink-3); line-height: 1.45; margin-top: .4rem; }

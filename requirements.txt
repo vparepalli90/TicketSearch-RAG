@@ -38,3 +38,9 @@ seaborn>=0.13.0
 
 # Utilities
 python-dotenv>=1.0.0
+
+# Web UI (app.py)
+streamlit>=1.45.0
+
+# Tests
+pytest>=8.0.0

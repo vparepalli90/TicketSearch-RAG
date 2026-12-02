@@ -2,7 +2,9 @@
 
 A retrieval-augmented generation (RAG) assistant that answers troubleshooting questions from resolved support-ticket history, built step by step in six modules with **OpenAI** embeddings and chat models.
 
-Each module is a single runnable `demo.py` with the concepts explained in comments and printed output.
+Each module is a single runnable `demo.py` with the concepts explained in comments and printed output. The modules come together in a **Streamlit app** with hybrid retrieval and a hybrid answer cache.
+
+![TicketSearch app](docs/screenshot.png)
 
 | # | Module | What it covers | Key tools |
 |---|--------|----------------|-----------|
@@ -60,6 +62,48 @@ python demo.py
 
 ---
 
+## The app
+
+```bash
+streamlit run app.py        # from the repo root, venv active
+```
+
+Opens at http://localhost:8501. Ask a question in plain language. You get a grounded answer with ticket citations, plus the source tickets and their resolutions.
+
+**How a question is answered**
+
+```
+question
+  ├─ cache: exact match ............ hit → answer   (0 tokens)
+  ├─ cache: lexical match .......... hit → answer   (0 tokens)
+  ├─ embed question (one small embedding call, reused below)
+  ├─ cache: semantic match ......... hit → answer   (no chat tokens)
+  ├─ hybrid retrieval: BM25 + vector, fused with Reciprocal Rank Fusion
+  ├─ relevance gate ................ nothing relevant → "not covered" (no chat tokens)
+  └─ grounded answer with [TICK-xxx] citations → stored in cache
+```
+
+**Hybrid cache** (`assistant/cache.py`, SQLite in `.appdata/`)
+
+| Layer | Catches | Cost |
+|-------|---------|------|
+| Exact | Same question, different case or punctuation | 0 tokens |
+| Lexical | Same words, reordered or lightly rephrased (token Jaccard + sequence match) | 0 tokens |
+| Semantic | Same meaning, different words (cosine similarity of embeddings) | ~10 embedding tokens, no chat tokens |
+
+Safeguards against wrong reuse:
+- **Identifier guard:** questions that mention different numbers or codes (`502` vs `504`, `TICK-003` vs `TICK-008`) never match.
+- **Scoped entries:** answers are kept per category filter, chat model and ticket-data version. Editing `synthetic_tickets.json` or changing models clears stale entries automatically.
+- **Answers only:** "not covered" replies are never cached, and entries expire after 30 days.
+- **Adjustable thresholds:** the lexical and semantic thresholds can be changed in the sidebar, which also shows hit rate and tokens saved.
+
+Run the cache tests (no API key needed):
+```bash
+pytest -q
+```
+
+---
+
 ## Running the modules
 
 Run each demo from its own folder:
@@ -96,6 +140,14 @@ TicketSearch-RAG/
 ├── requirements.txt
 ├── .env.example                  # copy to .env and add your key
 ├── .gitignore
+├── app.py                        # Streamlit UI
+├── assistant/
+│   ├── engine.py                 # hybrid retrieval + grounded generation + cache wiring
+│   └── cache.py                  # exact / lexical / semantic answer cache
+├── assets/                       # app stylesheet and icon
+├── .streamlit/config.toml        # app theme
+├── tests/test_cache.py
+├── docs/screenshot.png
 ├── data/
 │   └── synthetic_tickets.json    # 20 resolved support tickets
 ├── shared/
@@ -113,7 +165,7 @@ TicketSearch-RAG/
         └── tools.py                  # agent tools
 ```
 
-Generated at runtime (git-ignored): `chroma_db/`, `rag_vectorstore/`, `agent_vectorstore/`, the Module 1 heatmap PNG and the Module 5 evaluation reports.
+Generated at runtime (git-ignored): `.appdata/` (app vector store and cache), `chroma_db/`, `rag_vectorstore/`, `agent_vectorstore/`, the Module 1 heatmap PNG and the Module 5 evaluation reports.
 
 ---
 
